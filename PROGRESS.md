@@ -21,6 +21,7 @@ Add integration coverage, verify an authenticated generation/history flow, inspe
 - Repository inspection on the initial setup session found no `package.json`, lockfile, source directory, README, PLAN, PROGRESS, or environment template before this update.
 - Current scaffold is Next.js 16.5.3, React 19.3.1, Clerk Next.js SDK, Supabase JS, Zod, and Vitest as declared in `package.json`.
 - Verification passed: TypeScript, ESLint, 5 unit tests, production build, landing-page browser smoke test, and unauthenticated study-route redirect.
+- Clerk Core 3 upgrade completed: `@clerk/nextjs` is now `^7.15.3`; landing-page auth controls use `Show` and the local sign-up UI renders successfully.
 
 ## Decisions
 

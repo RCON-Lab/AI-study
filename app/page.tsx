@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { SignInButton, SignUpButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
 export default function Home() {
   const clerkConfigured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
@@ -9,7 +9,7 @@ export default function Home() {
       <nav className="nav" aria-label="Main navigation">
         <Link className="brand" href="/"><span className="brand-mark">S</span> StudyFlow</Link>
         <div className="nav-actions">
-          <Suspense fallback={<span className="subtle">Loading account…</span>}>{clerkConfigured ? <><SignedOut><SignInButton mode="modal"><button className="button button-ghost">Sign in</button></SignInButton></SignedOut><SignedIn><UserButton /></SignedIn></> : <span className="subtle">Auth setup pending</span>}</Suspense>
+          <Suspense fallback={<span className="subtle">Loading account…</span>}>{clerkConfigured ? <><Show when="signed-out"><SignInButton mode="modal"><button className="button button-ghost">Sign in</button></SignInButton></Show><Show when="signed-in"><UserButton /></Show></> : <span className="subtle">Auth setup pending</span>}</Suspense>
           <Link className="button button-primary" href="/study">Open workspace</Link>
         </div>
       </nav>
@@ -19,7 +19,7 @@ export default function Home() {
           <h1>Make your notes work harder.</h1>
           <p>Turn a dense page of notes into a clear summary or a focused quiz in seconds. Keep your learning in one simple workspace.</p>
           <div className="hero-actions">
-            <Suspense fallback={<Link className="button button-primary" href="/study">Open workspace</Link>}>{clerkConfigured ? <><SignedOut><SignUpButton mode="modal"><button className="button button-primary">Start studying free</button></SignUpButton></SignedOut><SignedIn><Link className="button button-primary" href="/study">Start studying</Link></SignedIn></> : <Link className="button button-primary" href="/study">Preview workspace</Link>}</Suspense>
+            <Suspense fallback={<Link className="button button-primary" href="/study">Open workspace</Link>}>{clerkConfigured ? <><Show when="signed-out"><SignUpButton mode="modal"><button className="button button-primary">Start studying free</button></SignUpButton></Show><Show when="signed-in"><Link className="button button-primary" href="/study">Start studying</Link></Show></> : <Link className="button button-primary" href="/study">Preview workspace</Link>}</Suspense>
             <Link className="button button-soft" href="#how-it-works">See how it works</Link>
           </div>
           <div className="hero-note">Free plan includes 10 AI requests each month.</div>

@@ -22,6 +22,9 @@ This file is the handoff record for the next developer or coding agent.
 - Direct TypeScript verification found and fixed the scaffold-only `LayoutProps` type reference in `app/layout.tsx` by using React's `ReactNode` type.
 - Removed the scaffold's `next/font/google` dependency so production builds do not need network access to Google Fonts; the CSS system font stack remains in place.
 - Wrapped landing-page Clerk controls in `Suspense` after Next Cache Components correctly identified them as request-dependent during prerendering.
+- Upgraded `@clerk/nextjs` from Core 2 v6.39.12 to Core 3 v7.15.3 and replaced removed `SignedIn`/`SignedOut` controls with Core 3 `Show` controls.
+- Re-ran TypeScript, ESLint, 5 unit tests, and the production build after the Clerk upgrade; all passed.
+- Restarted the dev server and verified the landing page renders the `Start studying free` control without the Core 2 error.
 - Added declared scripts for lint, typecheck, test, and build.
 - Installed the shared Clerk plugin/MCP package for supported user-level agents, including VS Code, Codex, Cursor, and Claude Code. Restart those tools to load it.
 
